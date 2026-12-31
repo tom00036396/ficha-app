@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FICHA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no, date=no, address=no">
+<meta name="theme-color" content="#f3f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1c21" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FICHA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="start">
+
+<main id="start">
+  <img src="icon-180.png" alt="" width="88" height="88">
+  <h1>FICHA</h1>
+  <button class="primary" id="open">Box öffnen …</button>
+  <p class="quiet">Wähle in „Dateien“ eine Box aus iCloud Drive, Ordner „FICHA-Sync“.</p>
+  <input type="file" id="file" hidden>
+  <section id="copies" hidden>
+    <h2>Auf diesem Gerät</h2>
+    <ul id="copy-list"></ul>
+  </section>
+  <p class="quiet" id="install" hidden>Tipp: In Safari „Teilen“ und dann „Zum Home-Bildschirm“ wählen. Dann startet FICHA wie eine App und behält ungesicherte Änderungen zuverlässiger.</p>
+</main>
+
+<div id="work">
+  <section id="list">
+    <header>
+      <button id="close">Schließen</button>
+      <h1 id="name"></h1>
+      <button class="save" data-save>Sichern</button>
+    </header>
+    <div class="tools">
+      <input type="search" id="search" placeholder="Suchen, z. B. wetter:regen" autocapitalize="off" autocorrect="off" enterkeyhint="search" aria-label="Karten suchen">
+      <button id="add">+ Karte</button>
+    </div>
+    <p id="notice" hidden><span></span> <button id="notice-button"></button></p>
+    <div id="scroll"><div id="rows" role="list"></div><p id="none" class="quiet" hidden>Keine Treffer</p></div>
+    <footer id="count"></footer>
+  </section>
+  <section id="card">
+    <header>
+      <button id="back">‹ Liste</button>
+      <span id="where"></span>
+      <button id="prev" aria-label="Vorherige Karte">▲</button>
+      <button id="next" aria-label="Nächste Karte">▼</button>
+      <button class="save" data-save>Sichern</button>
+    </header>
+    <div id="paper-area">
+      <article id="paper"></article>
+      <button id="delete">Karte löschen</button>
+      <p id="empty" class="quiet">Keine Karte ausgewählt</p>
+    </div>
+  </section>
+</div>
+
+<div id="toast" role="status" hidden><span></span><button hidden></button></div>
+
+<dialog id="password">
+  <form method="dialog">
+    <h2></h2>
+    <p class="why"></p>
+    <p class="error" role="alert"></p>
+    <input type="password" id="pw1" placeholder="Passwort" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Passwort">
+    <input type="password" id="pw2" placeholder="Passwort wiederholen" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Passwort wiederholen">
+    <label><input type="checkbox" id="pw-show"> Passwort anzeigen</label>
+    <progress id="pw-progress" max="1" value="0" hidden></progress>
+    <div class="buttons">
+      <button type="button" value="cancel">Abbrechen</button>
+      <button type="submit" value="ok" class="primary">Weiter</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="ask">
+  <h2></h2>
+  <p></p>
+  <div class="buttons stack"></div>
+</dialog>
+
+<dialog id="saving">
+  <h2>Box sichern</h2>
+  <p class="error" id="old-warning"></p>
+  <ol>
+    <li>Tippe auf „In Dateien sichern …“ und wähle im Menü <b>In Dateien sichern</b>.</li>
+    <li>Wähle iCloud Drive → <b>FICHA-Sync</b>, ändere den Namen nicht.</li>
+    <li>Bestätige mit <b>Ersetzen</b>.</li>
+  </ol>
+  <div class="buttons stack">
+    <button id="share" class="primary">In Dateien sichern …</button>
+    <a id="download" hidden>Herunterladen</a>
+    <button id="saving-close">Abbrechen</button>
+  </div>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
